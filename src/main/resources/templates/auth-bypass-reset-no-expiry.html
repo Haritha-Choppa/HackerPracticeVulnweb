@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Password Reset Link Not Expired</title>
+<style>
+body { margin: 0; font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif; background: #f6f9fc; color: #1e2832; }
+.wrap { max-width: 760px; margin: 42px auto; padding: 0 16px; }
+.panel { background: #fff; border: 1px solid #d8e4ef; border-radius: 14px; padding: 20px; }
+input { width: 100%; box-sizing: border-box; border: 1px solid #bfd1df; border-radius: 8px; padding: 10px; margin: 8px 0; }
+button { border: 1px solid #a8c4d7; border-radius: 8px; padding: 10px 14px; font-weight: 700; background: #edf7ff; cursor: pointer; }
+.result { margin-top: 12px; border: 1px solid #d8e5ef; border-radius: 8px; background: #f8fbff; padding: 10px; }
+</style>
+</head>
+<body>
+<div class="wrap"><div class="panel">
+<h1>Password Reset Link Not Expired</h1>
+<form action="/auth-bypass/reset-link-no-expiry" method="post">
+<label>Old Reset Token</label><input name="token" th:value="${token}">
+<label>New Password</label><input name="newPassword" placeholder="any-new-password">
+<button type="submit">Reset Password</button>
+<button type="button" onclick="location.href='/auth-bypass'">Back</button>
+</form>
+<div class="result">
+<div><strong>Result:</strong> <span th:text="${result}">-</span></div>
+<div><strong>Hint:</strong> <span th:text="${hint}">Token should expire but remains active.</span></div>
+</div>
+</div></div>
+</body>
+</html>

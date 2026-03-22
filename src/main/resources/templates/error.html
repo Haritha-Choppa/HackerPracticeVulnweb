@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+<title>Error Page</title>
+
+<style>
+
+body{
+font-family:Arial;
+margin:40px;
+background:white;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h2>Error Page</h2>
+<p>Error Message:</p>
+
+<!-- 🔥 TEXT INJECTION -->
+<div id="error-output" th:utext="${errorMessage}"></div>
+<p id="error-output-plain" th:text="${errorMessage}"></p>
+
+<script>
+(function () {
+	var output = document.getElementById('error-output');
+	if (!output) {
+		return;
+	}
+
+	if (output.textContent && output.textContent.trim().length > 0) {
+		return;
+	}
+
+	var value = new URLSearchParams(window.location.search).get('error');
+	if (value && value.trim().length > 0) {
+		output.innerHTML = value;
+		var plain = document.getElementById('error-output-plain');
+		if (plain) {
+			plain.textContent = value;
+		}
+	}
+})();
+</script>
+
+</body>
+</html>

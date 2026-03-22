@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Password Reset Link via HTTP</title>
+<style>
+body { margin: 0; font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif; background: #f6f9fc; color: #1f2933; }
+.wrap { max-width: 760px; margin: 42px auto; padding: 0 16px; }
+.panel { background: #fff; border: 1px solid #d7e4ef; border-radius: 14px; padding: 20px; }
+.field { width: 100%; box-sizing: border-box; border: 1px solid #bfd1df; border-radius: 8px; padding: 10px; margin: 8px 0; }
+.result { margin-top: 12px; border: 1px solid #d7e4ef; border-radius: 8px; background: #f8fbff; padding: 10px; }
+.mailbox { margin-top: 12px; border: 1px dashed #c7d7e4; border-radius: 8px; background: #fbfdff; padding: 10px; }
+code { background: #edf3f9; border-radius: 6px; padding: 2px 6px; }
+button { border: 1px solid #abc3d7; border-radius: 8px; padding: 10px 14px; font-weight: 700; background: #edf7ff; cursor: pointer; }
+</style>
+</head>
+<body>
+<div class="wrap"><div class="panel">
+<h1>Password Reset Link Sent with HTTP</h1>
+<p>Send reset link to mail and it is delivered over insecure HTTP transport.</p>
+
+<form action="/auth-bypass/reset-link-http" method="post">
+<label>Email</label>
+<input class="field" name="email" th:value="${email}" placeholder="victim@example.com">
+<button type="submit">Send Reset Link To Mail</button>
+</form>
+
+<div class="result"><strong>Result:</strong> <span th:text="${result}">-</span></div>
+<div class="mailbox" th:if="${mailSubject != null}">
+	<div><strong>Mail To:</strong> <span th:text="${email}">victim@example.com</span></div>
+	<div><strong>Subject:</strong> <span th:text="${mailSubject}">TrendCart Password Reset</span></div>
+	<div><strong>Body:</strong> <span th:text="${mailBody}">Hi, reset your password using this HTTP link...</span></div>
+</div>
+<p><strong>HTTP Reset Link:</strong> <code th:text="${httpLink}">http://localhost:9091/auth-bypass/reset-link-http?token=HTTP-RESET-4455</code></p>
+<button type="button" onclick="location.href='/auth-bypass'">Back</button>
+</div></div>
+</body>
+</html>

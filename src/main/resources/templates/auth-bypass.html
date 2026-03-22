@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Authentication Bypass Lab</title>
+<style>
+body {
+    margin: 0;
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    background: #f8f4ef;
+    color: #211a15;
+}
+
+.wrap {
+    max-width: 780px;
+    margin: 50px auto;
+    padding: 20px;
+}
+
+.panel {
+    background: #fff;
+    border: 1px solid #e5d8ca;
+    border-radius: 14px;
+    padding: 20px;
+    box-shadow: 0 10px 26px rgba(40, 30, 20, 0.08);
+}
+
+input {
+    width: 100%;
+    box-sizing: border-box;
+    border: 1px solid #d6c5b0;
+    border-radius: 8px;
+    padding: 10px;
+    margin: 8px 0;
+}
+
+button {
+    border: 1px solid #cdb398;
+    background: #fff8f0;
+    border-radius: 8px;
+    padding: 10px 14px;
+    cursor: pointer;
+    font-weight: 700;
+}
+
+.result {
+    margin-top: 16px;
+    border: 1px solid #eadfce;
+    border-radius: 8px;
+    padding: 10px;
+    background: #fffdfa;
+}
+
+.muted {
+    color: #5d5650;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 10px;
+}
+
+.hint {
+    margin-top: 8px;
+    color: #624f40;
+    font-size: 14px;
+}
+
+.chips {
+    margin-top: 12px;
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.chip {
+    border: 1px dashed #caa98b;
+    background: #fff7ee;
+    border-radius: 999px;
+    padding: 6px 10px;
+    cursor: pointer;
+    font-size: 13px;
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+    <div class="panel">
+        <h1>Authentication Bypass</h1>
+        <p class="muted">Login with SQL cheet sheet payload #9.</p>
+        <p class="hint">Use in username: admin' or '1'='1</p>
+
+        <form action="/auth-bypass" method="post">
+            <label for="u">Username</label>
+            <input id="u" name="username" placeholder="admin' or '1'='1" th:value="${username}">
+
+            <label for="p">Password</label>
+            <input id="p" name="password" type="password" placeholder="letmein">
+
+            <button type="submit">Login</button>
+
+            <div class="chips">
+                <button class="chip" type="button" onclick="setSqlPayload()">Use payload #9</button>
+            </div>
+        </form>
+
+        <div class="result" th:text="${result}">Result appears here.</div>
+        <p class="hint">Bypass reason: <strong th:text="${bypassReason}">none</strong></p>
+
+        <button onclick="location.href='/vulnerabilities'">Back</button>
+    </div>
+</div>
+<script>
+function setPayload(username, password) {
+    document.getElementById('u').value = username;
+    document.getElementById('p').value = password;
+}
+
+function setSqlPayload() {
+    setPayload("admin' or '1'='1", "x");
+}
+</script>
+</body>
+</html>

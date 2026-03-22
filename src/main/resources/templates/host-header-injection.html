@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Host Header Injection Lab</title>
+<style>
+:root {
+    --bg: #f4f7fb;
+    --ink: #17212b;
+    --card: #ffffff;
+    --border: #d4dfeb;
+    --accent: #0e7a7a;
+    --accent-soft: #e3f4f4;
+}
+
+body {
+    margin: 0;
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    color: var(--ink);
+    background:
+        radial-gradient(circle at 15% 12%, #eef6ff 0%, transparent 44%),
+        radial-gradient(circle at 82% 20%, #e9fff8 0%, transparent 46%),
+        var(--bg);
+}
+
+.wrap {
+    max-width: 860px;
+    margin: 42px auto;
+    padding: 0 18px;
+}
+
+.panel {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 22px;
+    box-shadow: 0 14px 28px rgba(13, 40, 62, 0.09);
+}
+
+h1 {
+    margin: 0 0 8px;
+}
+
+p {
+    margin-top: 8px;
+    color: #44505d;
+}
+
+code {
+    background: #f3f7fb;
+    border: 1px solid #d6e0ea;
+    border-radius: 6px;
+    padding: 1px 6px;
+}
+
+label {
+    display: block;
+    margin-top: 12px;
+    font-weight: 600;
+}
+
+input {
+    width: 100%;
+    box-sizing: border-box;
+    margin-top: 8px;
+    border: 1px solid #bed0e0;
+    border-radius: 10px;
+    padding: 11px;
+    font-size: 14px;
+}
+
+.actions {
+    margin-top: 14px;
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+button {
+    border: 1px solid #9fc3cf;
+    border-radius: 10px;
+    padding: 10px 14px;
+    font-weight: 700;
+    cursor: pointer;
+    background: var(--accent-soft);
+    color: #0a4b4b;
+}
+
+button.primary {
+    background: var(--accent);
+    color: #fff;
+    border-color: var(--accent);
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+    <div class="panel">
+        <h1>Host Header Injection Lab</h1>
+        <p>Current Host header: <strong th:text="${host}">localhost:9091</strong></p>
+        <p>This lab intentionally accepts user-controlled redirects. Try <code>//example.com</code> to jump directly to another site.</p>
+
+        <form action="/host-header-injection" method="get">
+            <label for="target">Redirect target</label>
+            <input id="target" name="target" placeholder="//google.com" value="//google.com">
+
+            <div class="actions">
+                <button class="primary" type="submit">Visit Target</button>
+                <button type="button" onclick="location.href='/vulnerabilities'">Back</button>
+            </div>
+        </form>
+    </div>
+</div>
+</body>
+</html>

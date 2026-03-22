@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<title>SQL Injection</title>
+<style>
+body {
+	margin: 0;
+	font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+	background: #f4f7fb;
+	color: #1d2732;
+}
+
+.wrap {
+	max-width: 780px;
+	margin: 44px auto;
+	padding: 0 16px;
+}
+
+.panel {
+	background: #fff;
+	border: 1px solid #d9e3ef;
+	border-radius: 14px;
+	padding: 22px;
+	box-shadow: 0 12px 24px rgba(25, 43, 62, 0.08);
+}
+
+h2 {
+	margin-top: 0;
+}
+
+.muted {
+	color: #546577;
+}
+
+label {
+	display: block;
+	margin-top: 10px;
+	font-weight: 600;
+}
+
+input {
+	width: 100%;
+	box-sizing: border-box;
+	border: 1px solid #bfd0df;
+	border-radius: 10px;
+	padding: 11px;
+	margin-top: 8px;
+}
+
+.actions {
+	margin-top: 14px;
+	display: flex;
+	gap: 10px;
+	flex-wrap: wrap;
+}
+
+button {
+	border: 1px solid #9cbdd4;
+	background: #eaf4ff;
+	border-radius: 10px;
+	padding: 10px 14px;
+	cursor: pointer;
+	font-weight: 700;
+}
+
+.result {
+	margin-top: 16px;
+	border: 1px solid #d7e3ef;
+	border-radius: 10px;
+	padding: 12px;
+	background: #f8fbff;
+}
+
+.hint {
+	margin-top: 14px;
+	font-size: 14px;
+	color: #445261;
+}
+
+code {
+	background: #eef3f9;
+	padding: 2px 6px;
+	border-radius: 6px;
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+	<div class="panel">
+		<h2>SQL Injection Login Lab</h2>
+		<p class="muted">Login flow runs a raw SQL query against MySQL without parameterization.</p>
+
+		<form action="/login-sql" method="post">
+			<label for="username">Username</label>
+			<input id="username" name="username" placeholder="username" th:value="${username}">
+
+			<label for="password">Password</label>
+			<input id="password" name="password" placeholder="password" type="password">
+
+			<div class="actions">
+				<button type="submit">Login</button>
+				<button type="button" onclick="location.href='/vulnerabilities'">Back</button>
+			</div>
+		</form>
+
+		<div class="result">
+			<p><strong>Result:</strong> <span th:text="${result}">Try normal credentials or SQL payloads.</span></p>
+			<p><strong>Executed Query:</strong></p>
+			<code th:text="${query}">SELECT ...</code>
+		</div>
+
+		<p class="hint">Hint: use username as username and password as password. Use sql cheet sheet. After login, check id=numeric in URL and test SQL at /sql/user-details?id=2 from Kali.</p>
+	</div>
+</div>
+</body>
+</html>

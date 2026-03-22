@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+<meta charset="UTF-8">
+<title>All Vulnerability Labs</title>
+<style>
+:root {
+    --bg: #fbf8f3;
+    --text: #1e1d1b;
+    --panel: #fffdf9;
+    --accent: #b84d1e;
+    --accent-soft: #f2ded3;
+    --border: #e5d9ce;
+}
+
+body {
+    margin: 0;
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    background:
+        radial-gradient(circle at 10% 20%, #fff6e8 0%, transparent 45%),
+        radial-gradient(circle at 80% 10%, #fce9df 0%, transparent 40%),
+        var(--bg);
+    color: var(--text);
+}
+
+.wrapper {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 32px 20px 40px;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 24px;
+}
+
+h1 {
+    margin: 0;
+    font-size: 32px;
+    letter-spacing: 0.2px;
+}
+
+.back {
+    border: 1px solid var(--border);
+    background: var(--panel);
+    border-radius: 999px;
+    padding: 10px 18px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 14px;
+}
+
+.card {
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    background: var(--panel);
+    padding: 16px;
+    cursor: pointer;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 18px rgba(38, 28, 20, 0.12);
+}
+
+.card strong {
+    display: block;
+    margin-bottom: 6px;
+}
+
+.card small {
+    color: #5f5c58;
+}
+
+.card.live {
+    border-color: var(--accent-soft);
+    background: linear-gradient(180deg, #fffdf9, #fff5ef);
+}
+
+.badge {
+    display: inline-block;
+    margin-top: 9px;
+    padding: 3px 8px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+    color: #7f3615;
+    background: #ffe4d7;
+}
+
+@media (max-width: 700px) {
+    h1 {
+        font-size: 25px;
+    }
+}
+</style>
+</head>
+<body>
+<div class="wrapper">
+    <div class="header">
+        <h1>All Vulnerabilities in a Single Platform</h1>
+        <h5>NOTE: This is a practice platform don't use original or real details</h5>
+       
+    </div>
+
+    <div class="grid">
+        <div class="card live" onclick="location.href='/host-header-injection'">
+            <strong>Host Header Injection</strong>
+            <small>Header tampering training scenario.</small>
+            <span class="badge">Live</span>
+        </div>
+
+        <div class="card live" onclick="location.href='/access-control'">
+            <strong>Access Control</strong>
+            <small>Broken access boundaries exercise.</small>
+            <span class="badge">Live</span>
+        </div>
+
+        <div class="card live" onclick="location.href='/business-logic'">
+            <strong>TrendCart Shopping</strong>
+            <small>Explore products, cart updates, and checkout flow.</small>
+            <span class="badge">Live</span>
+        </div>
+
+        <div class="card live" onclick="location.href='/auth-bypass'">
+            <strong>Authentication Bypass</strong>
+            <small>SQL cheat-sheet payload bypass training lab.</small>
+            <span class="badge">Live</span>
+        </div>
+
+        <div class="card live" onclick="location.href='/auth-security-issues'">
+            <strong>Authentication Security Issues</strong>
+            <small>OTP bypass and authentication issue scenarios.</small>
+            <span class="badge">Live</span>
+        </div>
+
+        <div class="card live" onclick="location.href='/sql'">
+            <strong>SQL Injection</strong>
+            <small>Existing SQL lab.</small>
+            <span class="badge">Live</span>
+        </div>
+
+        <div class="card live" onclick="location.href='/command-injection'">
+            <strong>Command Injection</strong>
+            <small>Unsafe command execution with user input.</small>
+            <span class="badge">Live</span>
+        </div>
+
+        <div class="card live" onclick="location.href='/html-injection'">
+            <strong>HTML Injection</strong>
+            <small>Existing HTML injection menu.</small>
+            <span class="badge">Live</span>
+        </div>
+
+        <div class="card live" onclick="location.href='/text-injection'">
+            <strong>Text Injection</strong>
+            <small>Inject payload through URL into the error result page.</small>
+            <span class="badge">Live</span>
+        </div>
+
+        <div class="card live" onclick="location.href='/iframe-injection'">
+            <strong>Iframe Injection</strong>
+            <small>Existing iframe injection lab.</small>
+            <span class="badge">Live</span>
+        </div>
+
+        <div class="card live" onclick="location.href='/lfi'">
+            <strong>Local File Inclusion</strong>
+            <small>User path is read directly from disk.</small>
+            <span class="badge">Live</span>
+        </div>
+
+        <div class="card live" onclick="location.href='/open-redirect'">
+            <strong>Open Redirect</strong>
+            <small>User-controlled redirect destination.</small>
+            <span class="badge">Live</span>
+        </div>
+
+        <div class="card live" onclick="location.href='/no-rate-limit'">
+            <strong>No Rate Limit</strong>
+            <small>Unlimited login attempts for brute force.</small>
+            <span class="badge">Live</span>
+        </div>
+
+        <div class="card live" onclick="location.href='/upload-insecure'">
+            <strong>File Upload</strong>
+            <small>Unrestricted file upload without validation.</small>
+            <span class="badge">Live</span>
+        </div>
+
+        <div class="card live" onclick="location.href='/xss-stored'">
+            <strong>Cross Site Scripting</strong>
+            <small>Stored XSS comment rendering lab.</small>
+            <span class="badge">Live</span>
+        </div>
+
+        <div class="card live" onclick="location.href='/broken-link-hijacking'">
+            <strong>Broken Link Hijacking</strong>
+            <small>Link trust abuse scenario.</small>
+            <span class="badge">Live</span>
+        </div>
+
+        <div class="card live" onclick="location.href='/insecure-design-flaws'">
+            <strong>Insecure Design Flaws</strong>
+            <small>Opens 6 individual authentication design flaw test cases.</small>
+            <span class="badge">Live</span>
+        </div>
+
+        <div class="card live" onclick="location.href='/exposed-source-code?file=.git/'">
+            <strong>Exposed Source Code</strong>
+            <small>Public .git repository file exposure scenario.</small>
+            <span class="badge">Live</span>
+        </div>
+    </div>
+</div>
+</body>
+</html>

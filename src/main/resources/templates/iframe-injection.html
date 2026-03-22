@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+
+<title>Iframe Injection</title>
+
+<style>
+
+body{
+font-family:Arial;
+text-align:center;
+margin-top:100px;
+background:white;
+}
+
+.search-box{
+width:400px;
+height:45px;
+font-size:16px;
+padding-left:10px;
+}
+
+button{
+height:45px;
+width:100px;
+}
+
+.result{
+margin-top:40px;
+font-size:20px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h2>Iframe Injection Lab</h2>
+
+<form action="/iframe-injection">
+
+<input class="search-box" name="q" placeholder="Enter iframe payload">
+
+<button>Search</button>
+
+</form>
+
+<div class="result">
+
+<!-- 🔥 Render Injection -->
+<div th:utext="${query}"></div>
+
+<!-- 🔥 Clickable Link -->
+<div th:if="${iframeUrl != null}" style="margin-top:20px;">
+<a th:href="${iframeUrl}" target="_blank" style="color:blue;">
+Open in New Tab
+</a>
+</div>
+
+</div>
+
+</body>
+</html>

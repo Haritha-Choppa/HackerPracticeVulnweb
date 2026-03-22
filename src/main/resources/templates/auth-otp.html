@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+<meta charset="UTF-8">
+<title>OTP Verification Lab</title>
+<style>
+body { margin: 0; font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif; background: #f8f3ee; color: #201a14; }
+.wrap { max-width: 760px; margin: 36px auto; padding: 16px; }
+.panel { background: #fff; border: 1px solid #e4d7c7; border-radius: 14px; padding: 20px; box-shadow: 0 10px 24px rgba(40,30,20,0.08); }
+.muted { color: #5f5751; }
+input { width: 100%; box-sizing: border-box; border: 1px solid #d6c5b0; border-radius: 8px; padding: 10px; margin: 8px 0; }
+button { border: 1px solid #ccb196; background: #fff8f0; border-radius: 8px; padding: 8px 10px; cursor: pointer; font-weight: 700; font-size: 13px; }
+.actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+.result { margin-top: 10px; border: 1px solid #eadfcc; border-radius: 8px; background: #fffdfa; padding: 10px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+    <div class="panel">
+        <h1>OTP Verification</h1>
+        <p class="muted" th:text="${hint}">OTP is sent to mobile. Enter any random OTP to login.</p>
+
+        <div class="result">
+            <div><strong>Mobile:</strong> <span th:text="${mobile}">-</span></div>
+            <div><strong>Sent OTP:</strong> <span th:text="${sentOtp}">-</span></div>
+        </div>
+
+        <form action="/auth-security-issues/otp/verify" method="post">
+            <input type="hidden" name="mobile" th:value="${mobile}">
+            <label for="otp">Enter OTP</label>
+            <input id="otp" name="otp" placeholder="Enter any OTP" value="123456">
+            <div class="actions">
+                <button type="submit">Login</button>
+                <button type="button" onclick="location.href='/auth-security-issues'">Back</button>
+            </div>
+        </form>
+
+        <div class="result" th:if="${loginResult != null}">
+            <div><strong>Entered OTP:</strong> <span th:text="${enteredOtp}">-</span></div>
+            <div><strong>Response:</strong> <span th:text="${loginResult}">Login success</span></div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+<meta charset="UTF-8">
+<title>TrendCart - Online Shopping</title>
+<style>
+:root {
+    --bg: #f3f5f8;
+    --ink: #1f2733;
+    --muted: #637487;
+    --primary: #ff6b35;
+    --primary-dark: #d94f21;
+    --success: #0d8f63;
+    --card: #ffffff;
+    --line: #dde5ef;
+    --chip: #eef3f9;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+}
+
+.wrap {
+    max-width: 1300px;
+    margin: 0 auto;
+    padding: 16px 12px 30px;
+}
+
+.auth-banner {
+    margin-bottom: 14px;
+    border: 1px solid #b6e2ce;
+    background: #ecfbf4;
+    color: #14553d;
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-weight: 600;
+}
+
+.auth-meta {
+    margin-top: 6px;
+    font-weight: 500;
+    color: #1a5f44;
+}
+
+.auth-meta a {
+    color: #0f5f8f;
+}
+
+.navbar {
+    background: var(--card);
+    border-bottom: 1px solid var(--line);
+    padding: 12px 16px;
+    margin-bottom: 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-radius: 8px;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.brand-logo {
+    width: 40px;
+    height: 40px;
+    background: linear-gradient(135deg, #ff7a45, #ff4d1f);
+    border-radius: 8px;
+    color: #fff;
+    display: grid;
+    place-items: center;
+    font-weight: 800;
+    font-size: 20px;
+}
+
+.brand h1 {
+    margin: 0;
+    font-size: 20px;
+}
+
+.cart-icon-container {
+    position: relative;
+    cursor: pointer;
+}
+
+.cart-icon {
+    width: 40px;
+    height: 40px;
+    border: 1px solid var(--line);
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-size: 20px;
+}
+
+.cart-count {
+    position: absolute;
+    top: -6px;
+    right: -6px;
+    background: #ff3d00;
+    color: #fff;
+    border-radius: 50%;
+    width: 22px;
+    height: 22px;
+    display: grid;
+    place-items: center;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.search-bar {
+    flex: 1;
+    margin: 0 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    border: 1px solid var(--line);
+    border-radius: 24px;
+    padding: 10px 16px;
+    background: #f9fbfe;
+}
+
+.search-bar input {
+    flex: 1;
+    border: 0;
+    background: transparent;
+    outline: 0;
+    font-size: 14px;
+}
+
+.category-bar {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 10px 16px;
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    margin-bottom: 16px;
+}
+
+.cat-chip {
+    white-space: nowrap;
+    border: 1px solid var(--line);
+    background: var(--chip);
+    border-radius: 20px;
+    padding: 6px 12px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.cat-chip.active {
+    background: #ffe7df;
+    border-color: #ffc8b5;
+    color: #8e310f;
+}
+
+.products-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.product-card {
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    overflow: hidden;
+    background: var(--card);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+    cursor: pointer;
+}
+
+.product-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 16px rgba(31, 39, 51, 0.12);
+}
+
+.product-img {
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+    display: block;
+}
+
+.product-info {
+    padding: 10px;
+}
+
+.seller-name {
+    font-size: 11px;
+    color: #2b5677;
+    background: #e9f3ff;
+    border-radius: 12px;
+    padding: 2px 6px;
+    display: inline-block;
+    margin-bottom: 4px;
+}
+
+.product-name {
+    font-size: 14px;
+    font-weight: 600;
+    margin: 6px 0;
+    line-height: 1.3;
+}
+
+.product-price {
+    font-size: 16px;
+    font-weight: 700;
+    margin: 6px 0;
+}
+
+.product-rating {
+    font-size: 12px;
+    color: var(--muted);
+    margin-bottom: 6px;
+}
+
+.add-btn {
+    width: 100%;
+    border: 0;
+    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+    color: #fff;
+    padding: 10px;
+    border-radius: 6px;
+    font-weight: 600;
+    cursor: pointer;
+    font-size: 13px;
+}
+
+.cart-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(20, 29, 39, 0.4);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.2s ease;
+    z-index: 30;
+}
+
+.cart-overlay.open {
+    opacity: 1;
+    visibility: visible;
+}
+
+.cart-drawer {
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: min(380px, 100vw);
+    background: var(--card);
+    border-left: 1px solid var(--line);
+    padding: 16px;
+    transform: translateX(105%);
+    transition: transform 0.24s ease;
+    z-index: 40;
+    overflow-y: auto;
+}
+
+.cart-drawer.open {
+    transform: translateX(0);
+}
+
+.cart-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 12px;
+}
+
+.cart-header h2 {
+    margin: 0;
+    font-size: 18px;
+}
+
+.close-btn {
+    border: 1px solid var(--line);
+    background: var(--card);
+    border-radius: 50%;
+    width: 30px;
+    height: 30px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+.cart-empty {
+    text-align: center;
+    color: var(--muted);
+    padding: 24px 0;
+}
+
+.cart-item {
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 10px;
+    margin-bottom: 10px;
+    background: #f9fbff;
+}
+
+.cart-item-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: start;
+    margin-bottom: 8px;
+}
+
+.cart-item-name {
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.remove-btn {
+    background: none;
+    border: 0;
+    color: #ff3d00;
+    cursor: pointer;
+    font-size: 12px;
+}
+
+.cart-item-price {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    margin-top: 6px;
+}
+
+.qty-control {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 8px;
+}
+
+.qty-btn {
+    border: 1px solid var(--line);
+    background: #fff;
+    width: 24px;
+    height: 24px;
+    cursor: pointer;
+    border-radius: 4px;
+    font-size: 12px;
+}
+
+.cart-summary {
+    border-top: 1px solid var(--line);
+    padding-top: 12px;
+    margin-top: 16px;
+}
+
+.summary-line {
+    display: flex;
+    justify-content: space-between;
+    font-size: 14px;
+    margin-bottom: 8px;
+}
+
+.summary-total {
+    font-weight: 700;
+    font-size: 16px;
+    border-top: 1px solid var(--line);
+    padding-top: 8px;
+    margin-top: 8px;
+}
+
+.checkout-btn {
+    width: 100%;
+    background: linear-gradient(135deg, #11a16e, var(--success));
+    color: #fff;
+    border: 0;
+    padding: 12px;
+    border-radius: 8px;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 12px;
+}
+
+.checkout-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+@media (max-width: 768px) {
+    .navbar {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .search-bar {
+        margin: 0;
+    }
+
+    .products-container {
+        grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    }
+
+    .cart-drawer {
+        width: 100%;
+    }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+    <div class="auth-banner" th:if="${loginStatus != null}">
+        <span th:text="${loginStatus}">logined</span>
+        <span> | Hint: </span>
+        <span th:text="${authHint}">use sql cheet sheet</span>
+        <div class="auth-meta" th:if="${id != null}">
+            <span>Session URL id=</span><span th:text="${id}">2</span>
+            <span> | SQL test link: </span>
+            <a th:if="${sqlLink != null}" th:href="${sqlLink}" th:text="${sqlLink}">/sql/user-details?id=2</a>
+        </div>
+    </div>
+
+    <div class="navbar">
+        <div class="brand">
+            <div class="brand-logo">T</div>
+            <h1>TrendCart</h1>
+        </div>
+
+        <div class="search-bar">
+            <span>🔍</span>
+            <input id="search" type="text" placeholder="Search for products...">
+        </div>
+
+        <div class="cart-icon-container" onclick="openCart()">
+            <div class="cart-icon">🛒</div>
+            <div class="cart-count" id="cartCount">0</div>
+        </div>
+    </div>
+
+    <div class="category-bar">
+        <button class="cat-chip active" data-cat="all" onclick="filterCategory(this)">All</button>
+        <button class="cat-chip" data-cat="fashion" onclick="filterCategory(this)">Fashion</button>
+        <button class="cat-chip" data-cat="cakes" onclick="filterCategory(this)">Cakes & Bakery</button>
+        <button class="cat-chip" data-cat="home" onclick="filterCategory(this)">Home & Living</button>
+        <button class="cat-chip" data-cat="beauty" onclick="filterCategory(this)">Beauty</button>
+        <button class="cat-chip" data-cat="electronics" onclick="filterCategory(this)">Electronics</button>
+    </div>
+
+    <div class="products-container" id="productsGrid"></div>
+</div>
+
+<div class="cart-overlay" id="cartOverlay" onclick="closeCart()"></div>
+
+<div class="cart-drawer" id="cartDrawer">
+    <div class="cart-header">
+        <h2>Your Cart</h2>
+        <button class="close-btn" onclick="closeCart()">×</button>
+    </div>
+
+    <div id="cartEmpty" class="cart-empty">
+        Your shopping cart is empty. Start adding products!
+    </div>
+
+    <div id="cartItems"></div>
+
+    <div class="cart-summary" id="cartSummary" style="display: none;">
+        <div class="summary-line">
+            <span>Subtotal</span>
+            <span id="summarySubtotal">Rs. 0</span>
+        </div>
+        <div class="summary-line">
+            <span>Delivery</span>
+            <span id="summaryDelivery">Free</span>
+        </div>
+        <div class="summary-line summary-total">
+            <span>Total</span>
+            <span id="summaryTotal">Rs. 0</span>
+        </div>
+        <button class="checkout-btn" onclick="proceedToCheckout()">Proceed to Checkout</button>
+    </div>
+</div>
+
+<script>
+const products = [
+    { id: 1, name: "Floral Kurti Combo", category: "fashion", seller: "Meesho", price: 799, image: "https://images.unsplash.com/photo-1585487000143-8d56fe1170a3?auto=format&fit=crop&w=300&q=80", rating: "4.5 (234)" },
+    { id: 2, name: "Designer Saree Pack", category: "fashion", seller: "Meesho", price: 1299, image: "https://images.unsplash.com/photo-1610030469668-34d4358fbd94?auto=format&fit=crop&w=300&q=80", rating: "4.6 (567)" },
+    { id: 3, name: "Chocolate Truffle Cake", category: "cakes", seller: "Bakingo", price: 549, image: "https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=300&q=80", rating: "4.7 (143)" },
+    { id: 4, name: "Red Velvet Pastry Box", category: "cakes", seller: "Bakingo", price: 399, image: "https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=300&q=80", rating: "4.4 (89)" },
+    { id: 5, name: "Kitchen Storage Set", category: "home", seller: "Meesho", price: 699, image: "https://images.unsplash.com/photo-1524758631624-e2822e304c36?auto=format&fit=crop&w=300&q=80", rating: "4.3 (456)" },
+    { id: 6, name: "Glow Skincare Kit", category: "beauty", seller: "Meesho", price: 999, image: "https://images.unsplash.com/photo-1571781926291-c477ebfd024b?auto=format&fit=crop&w=300&q=80", rating: "4.6 (234)" },
+    { id: 7, name: "Wireless Earbuds", category: "electronics", seller: "Meesho", price: 1499, image: "https://images.unsplash.com/photo-1590658268037-6bf12165a8df?auto=format&fit=crop&w=300&q=80", rating: "4.5 (678)" },
+    { id: 8, name: "Smart Watch Pro", category: "electronics", seller: "Meesho", price: 2299, image: "https://images.unsplash.com/photo-1546868871-7041f2a55e12?auto=format&fit=crop&w=300&q=80", rating: "4.7 (234)" },
+    { id: 9, name: "Marble Center Table", category: "home", seller: "Meesho", price: 3299, image: "https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=300&q=80", rating: "4.6 (145)" },
+    { id: 10, name: "Fruit Overload Cake", category: "cakes", seller: "Bakingo", price: 849, image: "https://images.unsplash.com/photo-1464349095431-e9a21285b5f3?auto=format&fit=crop&w=300&q=80", rating: "4.8 (234)" },
+];
+
+let cart = [];
+let currentCategory = "all";
+
+function renderProducts() {
+    const grid = document.getElementById('productsGrid');
+    grid.innerHTML = '';
+
+    products.forEach(p => {
+        if (currentCategory !== "all" && p.category !== currentCategory) return;
+
+        const card = document.createElement('div');
+        card.className = 'product-card';
+        card.innerHTML = `
+            <img class="product-img" src="${p.image}" alt="${p.name}">
+            <div class="product-info">
+                <div class="seller-name">${p.seller}</div>
+                <div class="product-name">${p.name}</div>
+                <div class="product-rating">⭐ ${p.rating}</div>
+                <div class="product-price">Rs. ${p.price}</div>
+                <button class="add-btn" onclick="addToCart(${p.id})">Add to Cart</button>
+            </div>
+        `;
+        grid.appendChild(card);
+    });
+}
+
+function addToCart(productId) {
+    const product = products.find(p => p.id === productId);
+    const existing = cart.find(c => c.id === productId);
+
+    if (existing) {
+        existing.quantity += 1;
+    } else {
+        cart.push({ ...product, quantity: 1 });
+    }
+
+    updateCartUI();
+    openCart();
+}
+
+function removeFromCart(productId) {
+    cart = cart.filter(c => c.id !== productId);
+    updateCartUI();
+}
+
+function updateQty(productId, delta) {
+    const item = cart.find(c => c.id === productId);
+    if (item) {
+        item.quantity = Math.max(1, item.quantity + delta);
+        updateCartUI();
+    }
+}
+
+function updateCartUI() {
+    const empty = document.getElementById('cartEmpty');
+    const items = document.getElementById('cartItems');
+    const summary = document.getElementById('cartSummary');
+    const count = document.getElementById('cartCount');
+
+    count.innerText = cart.reduce((sum, item) => sum + item.quantity, 0);
+
+    if (cart.length === 0) {
+        empty.style.display = 'block';
+        items.innerHTML = '';
+        summary.style.display = 'none';
+        return;
+    }
+
+    empty.style.display = 'none';
+    items.innerHTML = '';
+    let subtotal = 0;
+
+    cart.forEach(item => {
+        const itemTotal = item.price * item.quantity;
+        subtotal += itemTotal;
+
+        const el = document.createElement('div');
+        el.className = 'cart-item';
+        el.innerHTML = `
+            <div class="cart-item-header">
+                <div class="cart-item-name">${item.name}</div>
+                <button class="remove-btn" onclick="removeFromCart(${item.id})">Remove</button>
+            </div>
+            <div class="cart-item-price">
+                <span>Rs. ${item.price} × ${item.quantity}</span>
+                <strong>Rs. ${itemTotal.toFixed(2)}</strong>
+            </div>
+            <div class="qty-control">
+                <button class="qty-btn" onclick="updateQty(${item.id}, -1)">−</button>
+                <span>${item.quantity}</span>
+                <button class="qty-btn" onclick="updateQty(${item.id}, 1)">+</button>
+            </div>
+        `;
+        items.appendChild(el);
+    });
+
+    const deliveryFee = 0;
+    const total = subtotal + deliveryFee;
+
+    document.getElementById('summarySubtotal').innerText = 'Rs. ' + subtotal.toFixed(2);
+    document.getElementById('summaryDelivery').innerText = deliveryFee === 0 ? 'Free' : 'Rs. ' + deliveryFee.toFixed(2);
+    document.getElementById('summaryTotal').innerText = 'Rs. ' + total.toFixed(2);
+    summary.style.display = 'block';
+}
+
+function openCart() {
+    document.getElementById('cartDrawer').classList.add('open');
+    document.getElementById('cartOverlay').classList.add('open');
+}
+
+function closeCart() {
+    document.getElementById('cartDrawer').classList.remove('open');
+    document.getElementById('cartOverlay').classList.remove('open');
+}
+
+function filterCategory(btn) {
+    document.querySelectorAll('.cat-chip').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    currentCategory = btn.dataset.cat;
+    renderProducts();
+}
+
+function proceedToCheckout() {
+    if (cart.length === 0) {
+        alert('Your cart is empty!');
+        return;
+    }
+
+    const checkoutUrl = '/checkout?cart=' + encodeURIComponent(JSON.stringify(cart));
+    window.location.href = checkoutUrl;
+}
+
+document.getElementById('search').addEventListener('input', function(e) {
+    const query = e.target.value.toLowerCase();
+    const grid = document.getElementById('productsGrid');
+    grid.innerHTML = '';
+
+    products.forEach(p => {
+        if ((currentCategory === "all" || p.category === currentCategory) &&
+            (p.name.toLowerCase().includes(query) || p.seller.toLowerCase().includes(query))) {
+            const card = document.createElement('div');
+            card.className = 'product-card';
+            card.innerHTML = `
+                <img class="product-img" src="${p.image}" alt="${p.name}">
+                <div class="product-info">
+                    <div class="seller-name">${p.seller}</div>
+                    <div class="product-name">${p.name}</div>
+                    <div class="product-rating">⭐ ${p.rating}</div>
+                    <div class="product-price">Rs. ${p.price}</div>
+                    <button class="add-btn" onclick="addToCart(${p.id})">Add to Cart</button>
+                </div>
+            `;
+            grid.appendChild(card);
+        }
+    });
+});
+
+renderProducts();
+</script>
+</body>
+</html>

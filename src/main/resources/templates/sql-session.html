@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+<meta charset="UTF-8">
+<title>SQL Session</title>
+<style>
+body {
+    margin: 0;
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    background: #f4f8fc;
+    color: #1e2935;
+}
+
+.wrap {
+    max-width: 740px;
+    margin: 48px auto;
+    padding: 0 16px;
+}
+
+.panel {
+    background: #fff;
+    border: 1px solid #d8e2ee;
+    border-radius: 14px;
+    padding: 22px;
+    box-shadow: 0 12px 24px rgba(20, 36, 52, 0.08);
+}
+
+.badge {
+    display: inline-block;
+    border-radius: 999px;
+    background: #e8f9ef;
+    color: #156742;
+    border: 1px solid #bce6cf;
+    padding: 4px 10px;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.card {
+    border: 1px solid #d7e3ef;
+    border-radius: 10px;
+    padding: 12px;
+    background: #f8fbff;
+}
+
+code {
+    background: #eef3f9;
+    border-radius: 6px;
+    padding: 2px 6px;
+}
+
+.actions {
+    margin-top: 16px;
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+button {
+    border: 1px solid #a4c2d8;
+    background: #eaf5ff;
+    border-radius: 10px;
+    padding: 10px 14px;
+    cursor: pointer;
+    font-weight: 700;
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+    <div class="panel">
+        <span class="badge" th:text="${result}">logined</span>
+        <h2>SQL Session</h2>
+        <p>URL contains numeric session id: <strong th:text="${id}">2</strong></p>
+
+        <div class="grid">
+            <div class="card">
+                <strong>username</strong>
+                <p th:text="${username}">username</p>
+            </div>
+            <div class="card">
+                <strong>password</strong>
+                <p th:text="${password}">password</p>
+            </div>
+        </div>
+
+        <p><strong>Executed Query:</strong> <code th:text="${query}">SELECT ...</code></p>
+
+        <div class="actions">
+            <button onclick="location.href='/sql'">Back to SQL Lab</button>
+            <button onclick="location.href='/vulnerabilities'">Back to Vulnerabilities</button>
+        </div>
+    </div>
+</div>
+</body>
+</html>

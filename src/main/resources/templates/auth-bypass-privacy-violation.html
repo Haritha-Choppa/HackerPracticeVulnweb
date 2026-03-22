@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Privacy Violation</title>
+<style>
+body { margin: 0; font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif; background: #f6f9fc; color: #1f2933; }
+.wrap { max-width: 760px; margin: 42px auto; padding: 0 16px; }
+.panel { background: #fff; border: 1px solid #d7e4ef; border-radius: 14px; padding: 20px; }
+input { width: 100%; box-sizing: border-box; border: 1px solid #bfd1e1; border-radius: 8px; padding: 10px; margin: 8px 0; }
+button { border: 1px solid #abc4d8; border-radius: 8px; padding: 10px 14px; font-weight: 700; background: #edf7ff; cursor: pointer; }
+.card { margin-top: 12px; border: 1px solid #d7e4ef; border-radius: 8px; background: #f8fbff; padding: 10px; }
+</style>
+</head>
+<body>
+<div class="wrap"><div class="panel">
+<h1>Exposure of Private Information</h1>
+<form action="/auth-bypass/privacy-violation" method="get">
+<label>User ID</label><input name="userId" th:value="${userId}" placeholder="2">
+<button type="submit">Fetch Profile</button>
+<button type="button" onclick="location.href='/auth-bypass'">Back</button>
+</form>
+<div class="card">
+<div><strong>Result:</strong> <span th:text="${result}">-</span></div>
+<div th:if="${profile != null}">
+<div><strong>Name:</strong> <span th:text="${profile.name}">-</span></div>
+<div><strong>Email:</strong> <span th:text="${profile.email}">-</span></div>
+<div><strong>Phone:</strong> <span th:text="${profile.phone}">-</span></div>
+</div>
+</div>
+</div></div>
+</body>
+</html>

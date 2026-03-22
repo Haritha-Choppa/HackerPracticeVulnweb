@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Insecure File Upload Lab</title>
+<style>
+body {
+    margin: 0;
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    background: #f7f4ef;
+    color: #1f1914;
+}
+
+.wrap {
+    max-width: 860px;
+    margin: 40px auto;
+    padding: 20px;
+}
+
+.panel {
+    background: #fff;
+    border: 1px solid #e4d8ca;
+    border-radius: 14px;
+    padding: 20px;
+    box-shadow: 0 10px 25px rgba(40, 30, 20, 0.08);
+}
+
+input[type=file] {
+    margin: 12px 0;
+}
+
+button {
+    border: 1px solid #ccb297;
+    background: #fff8f0;
+    border-radius: 8px;
+    padding: 10px 14px;
+    cursor: pointer;
+    font-weight: 700;
+}
+
+.result {
+    margin-top: 16px;
+    border: 1px solid #eadfce;
+    border-radius: 8px;
+    padding: 10px;
+    background: #fffdfa;
+}
+
+.muted {
+    color: #5f5752;
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+    <div class="panel">
+        <h1>Insecure File Upload</h1>
+        <p class="muted">Policy says: only PDF files are allowed.</p>
+        <p class="muted">Vulnerable behavior: backend does not validate extension or content type, so any file can still be uploaded.</p>
+
+        <form action="/upload-insecure" method="post" enctype="multipart/form-data">
+            <input type="file" name="file" accept=".pdf,application/pdf" required>
+            <br>
+            <button type="submit">Upload</button>
+        </form>
+
+        <div class="result" th:text="${message}">Upload result appears here.</div>
+
+        <button onclick="location.href='/vulnerabilities'">Back</button>
+    </div>
+</div>
+</body>
+</html>

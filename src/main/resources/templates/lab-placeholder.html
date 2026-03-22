@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Lab Placeholder</title>
+<style>
+body {
+    margin: 0;
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    background: #f8f5ef;
+    color: #1f1b16;
+}
+
+.wrap {
+    max-width: 780px;
+    margin: 80px auto;
+    padding: 24px;
+}
+
+.panel {
+    background: #fff;
+    border: 1px solid #e4d8c9;
+    border-radius: 16px;
+    padding: 24px;
+    box-shadow: 0 14px 34px rgba(35, 28, 21, 0.08);
+}
+
+h1 {
+    margin-top: 0;
+    margin-bottom: 8px;
+    font-size: 30px;
+}
+
+.muted {
+    color: #5c5650;
+}
+
+.actions {
+    margin-top: 20px;
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+button {
+    border: 1px solid #dbc9b5;
+    background: #fffdf9;
+    border-radius: 10px;
+    padding: 10px 14px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+code {
+    background: #f4eee6;
+    border-radius: 6px;
+    padding: 2px 7px;
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+    <div class="panel">
+        <h1 th:text="${labType}">Lab Type</h1>
+        <p class="muted">
+            This lab shell is wired and ready. Add your training content for
+            <code th:text="${labSlug}">slug</code> here.
+        </p>
+
+        <p class="muted">
+            Route is active and clickable from the vulnerabilities page.
+        </p>
+
+        <div class="actions">
+            <button onclick="location.href='/vulnerabilities'">Back To Vulnerabilities</button>
+            <button onclick="location.href='/'">Back Home</button>
+        </div>
+    </div>
+</div>
+</body>
+</html>

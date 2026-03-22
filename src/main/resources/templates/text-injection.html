@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Text Injection Lab</title>
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #ffffff;
+    color: #101010;
+    text-align: center;
+}
+
+.wrap {
+    max-width: 860px;
+    margin: 70px auto;
+    padding: 0 16px;
+}
+
+.box {
+    border: 1px solid #d0d0d0;
+    border-radius: 10px;
+    padding: 18px;
+    display: inline-block;
+    text-align: left;
+    width: min(760px, 100%);
+}
+
+input {
+    width: 100%;
+    box-sizing: border-box;
+    height: 40px;
+    padding: 8px 10px;
+    margin: 10px 0;
+    border: 1px solid #cfcfcf;
+    border-radius: 8px;
+}
+
+button {
+    height: 38px;
+    padding: 0 12px;
+    border: 1px solid #c0c0c0;
+    background: #f7f7f7;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 700;
+}
+
+.small {
+    color: #555;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 6px;
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+    <h2>Text Injection Lab</h2>
+    <div class="box">
+        <p class="small">Inject payload from the URL section using the error page route.</p>
+        <p class="small">Examples: /error?error=Hello, /error?error=%3Cb%3EInjected%3C%2Fb%3E, /text-injection?payload=%3Ci%3Etest%3C%2Fi%3E</p>
+
+        <form action="/text-injection" method="get">
+            <label for="payload">Payload</label>
+            <input id="payload" name="payload" placeholder="&lt;h3&gt;Injected Text&lt;/h3&gt;">
+            <div class="actions">
+                <button type="submit">Open Error Result Page</button>
+                <button type="button" onclick="location.href='/vulnerabilities'">Back</button>
+            </div>
+        </form>
+    </div>
+</div>
+</body>
+</html>

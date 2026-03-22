@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Old Session Not Expired</title>
+<style>
+body { margin: 0; font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif; background: #f6f9fc; color: #1e2933; }
+.wrap { max-width: 760px; margin: 42px auto; padding: 0 16px; }
+.panel { background: #fff; border: 1px solid #d7e4ef; border-radius: 14px; padding: 20px; }
+input { width: 100%; box-sizing: border-box; border: 1px solid #bfd0df; border-radius: 8px; padding: 10px; margin: 8px 0; }
+.actions { display: flex; gap: 8px; flex-wrap: wrap; }
+button { border: 1px solid #abc4d8; border-radius: 8px; padding: 10px 14px; font-weight: 700; background: #edf7ff; cursor: pointer; }
+.result { margin-top: 12px; border: 1px solid #d7e4ef; border-radius: 8px; background: #f8fbff; padding: 10px; }
+</style>
+</head>
+<body>
+<div class="wrap"><div class="panel">
+<h1>Old Session Doesn’t Expire</h1>
+<form action="/auth-bypass/old-session-active" method="post">
+<label>Username</label><input name="username" th:value="${username}" placeholder="victim">
+<label>Session Token</label><input name="token" th:value="${token}" placeholder="paste token">
+<div class="actions">
+<button type="submit" name="action" value="login">Login</button>
+<button type="submit" name="action" value="logout">Logout</button>
+<button type="submit" name="action" value="verify">Verify Old Token</button>
+<button type="button" onclick="location.href='/auth-bypass'">Back</button>
+</div>
+</form>
+<div class="result"><strong>Result:</strong> <span th:text="${result}">-</span></div>
+</div></div>
+</body>
+</html>

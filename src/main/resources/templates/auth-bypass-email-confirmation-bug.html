@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Automatic Email Confirmation Bug</title>
+<style>
+body { margin: 0; font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif; background: #f5f9fd; color: #1d2732; }
+.wrap { max-width: 760px; margin: 42px auto; padding: 0 16px; }
+.panel { background: #fff; border: 1px solid #d8e5ef; border-radius: 14px; padding: 20px; }
+input { width: 100%; box-sizing: border-box; border: 1px solid #bfd1e1; border-radius: 8px; padding: 10px; margin: 8px 0; }
+button { border: 1px solid #a9c5d9; border-radius: 8px; padding: 10px 14px; font-weight: 700; background: #eef7ff; cursor: pointer; }
+.result { margin-top: 12px; border: 1px solid #d8e5ef; border-radius: 8px; background: #f8fbff; padding: 10px; }
+</style>
+</head>
+<body>
+<div class="wrap"><div class="panel">
+<h1>Automatic Email Confirmation Bug</h1>
+<form action="/auth-bypass/email-confirmation-bug" method="post">
+<label>Email</label><input name="email" placeholder="user@tempmail.com" th:value="${email}">
+<label>Email Verified Flag (true/false)</label><input name="emailVerified" placeholder="false" th:value="${emailVerified}">
+<button type="submit">Login</button>
+<button type="button" onclick="location.href='/auth-bypass'">Back</button>
+</form>
+<div class="result">
+<div><strong>Result:</strong> <span th:text="${result}">-</span></div>
+<div><strong>Hint:</strong> <span th:text="${hint}">Unverified accounts should not login.</span></div>
+</div>
+</div></div>
+</body>
+</html>

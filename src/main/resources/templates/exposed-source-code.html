@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Index of /.git</title>
+</head>
+<body>
+<h1>Index of /.git</h1>
+<table>
+    <thead>
+        <tr>
+            <th><a href="#">Name</a></th>
+            <th><a href="#">Last modified</a></th>
+            <th><a href="#">Size</a></th>
+            <th><a href="#">Description</a></th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr><td><a href="/vulnerabilities">Parent Directory</a></td><td></td><td>-</td><td></td></tr>
+        <tr><td><a href="/exposed-source-code?file=.git/HEAD">HEAD</a></td><td>2025-07-07 09:43</td><td>23</td><td></td></tr>
+        <tr><td><a href="/exposed-source-code?file=.git/config">config</a></td><td>2025-07-07 09:43</td><td>351</td><td></td></tr>
+        <tr><td><a href="/exposed-source-code?file=.git/logs/HEAD">logs/</a></td><td>2025-07-07 09:43</td><td>-</td><td></td></tr>
+        <tr><td><a href="/exposed-source-code?file=.git/refs/heads/main">refs/</a></td><td>2025-07-07 09:43</td><td>-</td><td></td></tr>
+    </tbody>
+</table>
+<hr>
+
+<div th:if="${showContent}">
+    <h3 th:text="'Viewing: ' + ${selectedFile}">Viewing file</h3>
+    <pre th:text="${content}">Git file content appears here.</pre>
+</div>
+
+<address>Apache/2.4.41 (Ubuntu) Server at localhost Port 9091</address>
+</body>
+</html>

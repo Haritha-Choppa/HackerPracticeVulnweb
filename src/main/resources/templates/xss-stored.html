@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Stored XSS Lab</title>
+<style>
+body {
+    margin: 0;
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    background: #f7f3ee;
+    color: #1f1914;
+}
+
+.wrap {
+    max-width: 900px;
+    margin: 36px auto;
+    padding: 18px;
+}
+
+.panel {
+    background: #fff;
+    border: 1px solid #e3d6c6;
+    border-radius: 14px;
+    padding: 18px;
+    box-shadow: 0 10px 22px rgba(40, 30, 20, 0.08);
+}
+
+input {
+    width: 100%;
+    box-sizing: border-box;
+    border: 1px solid #d3c1ac;
+    border-radius: 8px;
+    padding: 10px;
+    margin: 10px 0;
+}
+
+button {
+    border: 1px solid #cab095;
+    background: #fff8f0;
+    border-radius: 8px;
+    padding: 10px 14px;
+    cursor: pointer;
+    font-weight: 700;
+}
+
+.comment {
+    border: 1px solid #e6dbcf;
+    border-radius: 8px;
+    padding: 10px;
+    margin-top: 10px;
+    background: #fffdfa;
+}
+
+.muted {
+    color: #5d5550;
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+    <div class="panel">
+        <h1>Stored XSS</h1>
+        <p class="muted">Comments are stored and rendered as raw HTML.</p>
+
+        <form action="/xss-stored" method="post">
+            <label for="comment">Comment</label>
+            <input id="comment" name="comment" placeholder="Try: &lt;script&gt;alert('xss')&lt;/script&gt;">
+            <button type="submit">Save Comment</button>
+        </form>
+
+        <h3>Stored comments</h3>
+        <div th:if="${comments == null or #lists.isEmpty(comments)}" class="muted">No comments yet.</div>
+        <div th:each="c : ${comments}" class="comment">
+            <span th:utext="${c}"></span>
+        </div>
+
+        <button onclick="location.href='/vulnerabilities'">Back</button>
+    </div>
+</div>
+</body>
+</html>

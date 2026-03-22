@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Access Control Lab</title>
+<style>
+:root {
+    --bg: #f7fafc;
+    --ink: #1b2430;
+    --panel: #ffffff;
+    --line: #d7e2ec;
+    --accent: #1f6fa8;
+    --accent-soft: #e7f3fc;
+    --danger: #a5292a;
+    --danger-soft: #fdecec;
+}
+
+body {
+    margin: 0;
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    color: var(--ink);
+    background:
+        radial-gradient(circle at 10% 15%, #eef7ff 0%, transparent 42%),
+        radial-gradient(circle at 84% 10%, #edfdf8 0%, transparent 44%),
+        var(--bg);
+}
+
+.wrap {
+    max-width: 920px;
+    margin: 36px auto;
+    padding: 0 16px;
+}
+
+.panel {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 20px;
+    box-shadow: 0 12px 24px rgba(18, 39, 59, 0.08);
+}
+
+h1 {
+    margin: 0 0 8px;
+}
+
+.sub {
+    margin-top: 0;
+    color: #4a5968;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 10px;
+}
+
+label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 6px;
+}
+
+select,
+input {
+    width: 100%;
+    box-sizing: border-box;
+    border: 1px solid #bfd0e0;
+    border-radius: 10px;
+    padding: 10px;
+}
+
+.actions {
+    margin-top: 12px;
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+button {
+    border: 1px solid #93b9d5;
+    background: var(--accent-soft);
+    color: #134a70;
+    border-radius: 10px;
+    padding: 10px 14px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.card {
+    margin-top: 14px;
+    border-radius: 12px;
+    border: 1px solid #c7d7e5;
+    background: #f8fcff;
+    padding: 14px;
+}
+
+.card.deny {
+    border-color: #f1c6c7;
+    background: var(--danger-soft);
+}
+
+.msg {
+    margin: 0 0 8px;
+}
+
+.quick {
+    margin-top: 12px;
+    color: #4a5968;
+}
+
+.discovery {
+    margin-top: 16px;
+    border: 1px dashed #b8cad9;
+    border-radius: 12px;
+    background: #f5fbff;
+    padding: 14px;
+}
+
+.discovery p {
+    margin: 6px 0;
+}
+
+a {
+    color: var(--accent);
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+    <div class="panel">
+        <h1>Access Control Lab</h1>
+        <p class="sub">Test IDOR style access with user role and profile ID changes.</p>
+
+        <form action="/access-control" method="get">
+            <div class="grid">
+                <div>
+                    <label for="role">Role</label>
+                    <select id="role" name="role">
+                        <option value="user" th:selected="${selectedRole == 'user'}">user</option>
+                        <option value="admin" th:selected="${selectedRole == 'admin'}">admin</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label for="mode">Validation Mode</label>
+                    <select id="mode" name="mode">
+                        <option value="insecure" th:selected="${selectedMode == 'insecure'}">insecure</option>
+                        <option value="secure" th:selected="${selectedMode == 'secure'}">secure</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label for="viewUser">Profile ID</label>
+                    <input id="viewUser" name="viewUser" type="number" min="1" max="3" th:value="${viewUser}">
+                </div>
+            </div>
+
+            <div class="actions">
+                <button type="submit">Check Access</button>
+                <button type="button" onclick="location.href='/vulnerabilities'">Back</button>
+            </div>
+        </form>
+
+        <div class="card" th:classappend="${denied} ? ' deny' : ''">
+            <p class="msg" th:text="${message}">Result message</p>
+            <div th:if="${profile != null}">
+                <strong th:text="${profile.name}">Name</strong>
+                <p>Email: <span th:text="${profile.email}">email</span></p>
+                <p>Plan: <span th:text="${profile.plan}">plan</span></p>
+            </div>
+        </div>
+
+        <p class="quick">
+            Quick payload: <a href="/access-control?role=user&mode=insecure&viewUser=3">user + insecure + ID 3</a>
+            | <a href="/access-control?role=user&mode=secure&viewUser=3">user + secure + ID 3</a>
+        </p>
+
+        <div class="discovery">
+            <strong>Recon Style Access Control Check</strong>
+            <p>Step 1: Check <a href="/robots.txt" target="_blank">/robots.txt</a> for hidden paths.</p>
+            <p>Step 2: Check <a href="/sitemap.xml" target="_blank">/sitemap.xml</a> for sensitive URLs.</p>
+            <p>
+                Step 3: Try leaked admin endpoint
+                <a th:href="${adminLeakPath + '?role=user&mode=insecure'}" target="_blank">as user (insecure)</a>
+                and
+                <a th:href="${adminLeakPath + '?role=user&mode=secure'}" target="_blank">as user (secure)</a>.
+            </p>
+        </div>
+    </div>
+</div>
+</body>
+</html>

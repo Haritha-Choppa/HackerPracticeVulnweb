@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Access Control Admin Panel</title>
+<style>
+:root {
+    --bg: #f6f9fc;
+    --ink: #1c2430;
+    --panel: #ffffff;
+    --line: #d4dee8;
+    --ok: #1b6d3f;
+    --warn: #9f2121;
+    --warn-bg: #fdeeee;
+    --ok-bg: #ecfaf1;
+}
+
+body {
+    margin: 0;
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+}
+
+.wrap {
+    max-width: 860px;
+    margin: 38px auto;
+    padding: 0 16px;
+}
+
+.panel {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 20px;
+    box-shadow: 0 10px 20px rgba(18, 33, 51, 0.08);
+}
+
+.meta {
+    margin: 0 0 10px;
+    color: #546173;
+}
+
+.result {
+    border-radius: 12px;
+    padding: 14px;
+    border: 1px solid #c6d4e0;
+    background: #f5faff;
+}
+
+.result.allowed {
+    border-color: #b7e2c7;
+    background: var(--ok-bg);
+}
+
+.result.denied {
+    border-color: #f0c7c7;
+    background: var(--warn-bg);
+}
+
+code {
+    background: #eef3f8;
+    border-radius: 5px;
+    padding: 1px 6px;
+}
+
+.actions {
+    margin-top: 14px;
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+button {
+    border: 1px solid #bfd0df;
+    border-radius: 10px;
+    padding: 9px 14px;
+    cursor: pointer;
+    font-weight: 600;
+    background: #f7fbff;
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+    <div class="panel">
+        <h1>Admin Panel Leak Demo</h1>
+        <p class="meta">Role: <strong th:text="${selectedRole}">user</strong> | Mode: <strong th:text="${selectedMode}">insecure</strong></p>
+
+        <div class="result" th:classappend="${allowed} ? ' allowed' : ' denied'">
+            <p th:text="${message}">Result message</p>
+
+            <div th:if="${allowed}">
+                <p>Admin Email: <strong th:text="${adminEmail}">admin@trendcart.local</strong></p>
+                <p>Active Users: <strong th:text="${activeUsers}">0</strong></p>
+                <p>Internal API Key: <code th:text="${apiKey}">TC-ADMIN-LEAK-9921</code></p>
+            </div>
+
+            <div th:if="${!allowed}">
+                <p>Secure mode blocked this request for non-admin role.</p>
+            </div>
+        </div>
+
+        <div class="actions">
+            <button onclick="location.href='/access-control'">Back to Lab</button>
+            <button onclick="location.href='/vulnerabilities'">Back to Vulnerabilities</button>
+        </div>
+    </div>
+</div>
+</body>
+</html>

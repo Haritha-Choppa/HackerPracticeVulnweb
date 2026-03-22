@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Local File Inclusion Lab</title>
+<style>
+body {
+    margin: 0;
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    background: #f7f3ee;
+    color: #201a15;
+}
+
+.wrap {
+    max-width: 920px;
+    margin: 36px auto;
+    padding: 18px;
+}
+
+.panel {
+    background: #fff;
+    border: 1px solid #e4d8ca;
+    border-radius: 14px;
+    padding: 18px;
+    box-shadow: 0 10px 24px rgba(40, 30, 20, 0.08);
+}
+
+input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 10px;
+    border: 1px solid #d4c5b3;
+    border-radius: 8px;
+    margin: 10px 0;
+}
+
+button {
+    border: 1px solid #cdb398;
+    background: #fff8f0;
+    border-radius: 8px;
+    padding: 10px 14px;
+    cursor: pointer;
+    font-weight: 700;
+}
+
+pre {
+    background: #12100f;
+    color: #f5efe6;
+    border-radius: 10px;
+    padding: 12px;
+    overflow: auto;
+}
+
+.muted {
+    color: #5d5650;
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+    <div class="panel">
+        <h1>Local File Inclusion</h1>
+        <p class="muted">Enter a payload path and click Read File. Result opens on the next page.</p>
+
+        <form action="/lfi" method="get">
+            <label for="path">File path</label>
+            <input id="path" name="path" placeholder="example: src/main/resources/application.properties">
+            <button type="submit">Read File</button>
+        </form>
+
+        <p class="muted">Direct path-style payload is also supported: /lfi/etc/passwd</p>
+
+        <button onclick="location.href='/vulnerabilities'">Back</button>
+    </div>
+</div>
+</body>
+</html>

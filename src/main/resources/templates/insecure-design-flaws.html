@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+<meta charset="UTF-8">
+<title th:text="${pageTitle}">Insecure Design Flaws</title>
+<style>
+body { margin: 0; font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif; background: #f8f3ee; color: #201a14; }
+.wrap { max-width: 1100px; margin: 36px auto; padding: 16px; }
+.panel { background: #fff; border: 1px solid #e4d7c7; border-radius: 14px; padding: 20px; box-shadow: 0 10px 24px rgba(40,30,20,0.08); }
+.muted { color: #5f5751; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 12px; margin-top: 14px; }
+.item { border: 1px solid #e6d8c9; border-radius: 10px; background: #fffdfa; padding: 12px; }
+.item h3 { margin: 0 0 6px; font-size: 17px; }
+.item p { margin: 0 0 8px; color: #5f5751; font-size: 14px; }
+input { width: 100%; box-sizing: border-box; border: 1px solid #d6c5b0; border-radius: 8px; padding: 10px; margin: 8px 0; }
+button { border: 1px solid #ccb196; background: #fff8f0; border-radius: 8px; padding: 8px 10px; cursor: pointer; font-weight: 700; font-size: 13px; }
+.actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.result { margin-top: 8px; border: 1px solid #eadfcc; border-radius: 8px; background: #fffdfa; padding: 10px; min-height: 52px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+    <div class="panel">
+        <h1 th:text="${pageTitle}">Insecure Design Flaws</h1>
+        <p class="muted" th:text="${globalHint}">All authentication security issue types are shown with individual actions.</p>
+        <p class="muted">Test cases: no password policy, reset link not expired, automatic email confirmation bug, reset link sent with HTTP, privacy violation, old session does not expire.</p>
+
+        <div class="grid">
+            <div class="item">
+                <h3>No Password Policy</h3>
+                <p>Weak passwords are accepted and login succeeds.</p>
+                <form action="/auth-security-issues" th:action="${issuesAction}" method="post">
+                    <input type="hidden" name="issue" value="no-password-policy">
+                    <input name="username" placeholder="victim" value="victim">
+                    <input name="password" placeholder="12345" value="12345">
+                    <input name="otp" placeholder="000000" value="000000">
+                    <div class="actions"><button type="submit">Login</button></div>
+                </form>
+                <div class="result">
+                    <div><strong>Result:</strong> <span th:text="${npResult}">-</span></div>
+                    <div><strong>Token:</strong> <span th:text="${npToken}">-</span></div>
+                </div>
+            </div>
+
+            <div class="item">
+                <h3>Password Reset Link Not Expired</h3>
+                <p>Old token can still reset password.</p>
+                <form action="/auth-security-issues" th:action="${issuesAction}" method="post">
+                    <input type="hidden" name="issue" value="reset-link-no-expiry">
+                    <input name="token" value="RESET-2024-EXPOSED">
+                    <input name="newPassword" value="new-password-123">
+                    <div class="actions"><button type="submit">Reset</button></div>
+                </form>
+                <div class="result">
+                    <div><strong>Result:</strong> <span th:text="${rneResult}">-</span></div>
+                    <div><strong>Hint:</strong> <span th:text="${rneHint}">-</span></div>
+                </div>
+            </div>
+
+            <div class="item">
+                <h3>Automatic Email Confirmation Bug</h3>
+                <p>Login works even when email is not verified.</p>
+                <form action="/auth-security-issues" th:action="${issuesAction}" method="post">
+                    <input type="hidden" name="issue" value="email-confirmation-bug">
+                    <input name="email" value="user@tempmail.com">
+                    <input name="emailVerified" value="false">
+                    <div class="actions"><button type="submit">Login</button></div>
+                </form>
+                <div class="result"><strong>Result:</strong> <span th:text="${ecResult}">-</span></div>
+            </div>
+
+            <div class="item">
+                <h3>Password Reset Link Sent with HTTP</h3>
+                <p>Reset mail contains insecure HTTP link.</p>
+                <form action="/auth-security-issues" th:action="${issuesAction}" method="post">
+                    <input type="hidden" name="issue" value="reset-link-http">
+                    <input name="email" value="victim@example.com">
+                    <div class="actions"><button type="submit">Send Link</button></div>
+                </form>
+                <div class="result">
+                    <div><strong>Result:</strong> <span th:text="${rhResult}">-</span></div>
+                    <div><strong>Mail To:</strong> <span th:text="${rhMailTo}">-</span></div>
+                    <div><strong>Link:</strong> <span th:text="${rhLink}">-</span></div>
+                </div>
+            </div>
+
+            <div class="item">
+                <h3>Exposure of Private Information</h3>
+                <p>Profile data is visible without authorization checks.</p>
+                <form action="/auth-security-issues" th:action="${issuesAction}" method="post">
+                    <input type="hidden" name="issue" value="privacy-violation">
+                    <input name="userId" value="2">
+                    <div class="actions"><button type="submit">Fetch Profile</button></div>
+                </form>
+                <div class="result">
+                    <div><strong>Result:</strong> <span th:text="${pvResult}">-</span></div>
+                    <div th:if="${pvProfile != null}">
+                        <div><strong>Name:</strong> <span th:text="${pvProfile.name}">-</span></div>
+                        <div><strong>Email:</strong> <span th:text="${pvProfile.email}">-</span></div>
+                        <div><strong>Phone:</strong> <span th:text="${pvProfile.phone}">-</span></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="item">
+                <h3>Old Session Doesn’t Expire</h3>
+                <p>Logout does not invalidate old token.</p>
+                <form action="/auth-security-issues" th:action="${issuesAction}" method="post">
+                    <input type="hidden" name="issue" value="old-session-active">
+                    <input name="username" value="victim">
+                    <input name="sessionToken" placeholder="paste token">
+                    <div class="actions">
+                        <button type="submit" name="action" value="login">Login</button>
+                        <button type="submit" name="action" value="logout">Logout</button>
+                        <button type="submit" name="action" value="verify">Verify Token</button>
+                    </div>
+                </form>
+                <div class="result">
+                    <div><strong>Result:</strong> <span th:text="${osResult}">-</span></div>
+                    <div><strong>Token:</strong> <span th:text="${osToken}">-</span></div>
+                </div>
+            </div>
+        </div>
+
+        <button onclick="location.href='/vulnerabilities'">Back</button>
+    </div>
+</div>
+</body>
+</html>

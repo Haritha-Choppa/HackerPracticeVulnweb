@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+
+<title>Search Injection</title>
+
+<style>
+
+body{
+font-family:Arial;
+text-align:center;
+margin-top:100px;
+}
+
+input{
+width:350px;
+height:40px;
+padding-left:10px;
+font-size:16px;
+}
+
+button{
+height:40px;
+}
+
+.result{
+margin-top:40px;
+font-size:20px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h2>Search Injection</h2>
+
+<form action="/html-search">
+
+<input name="q" placeholder="Search here">
+
+<button>Search</button>
+
+</form>
+
+<div class="result">
+
+Results:
+<span th:utext="${query}"></span>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Checkout - TrendCart</title>
+<style>
+:root {
+    --bg: #f3f5f8;
+    --ink: #1f2733;
+    --muted: #637487;
+    --primary: #ff6b35;
+    --card: #ffffff;
+    --line: #dde5ef;
+    --success: #0d8f63;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+}
+
+.wrap {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 20px 18px 40px;
+}
+
+.header {
+    text-align: center;
+    margin-bottom: 24px;
+}
+
+.header h1 {
+    margin: 0 0 6px;
+    font-size: 26px;
+}
+
+.header p {
+    color: var(--muted);
+    margin: 0;
+}
+
+.container {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 16px;
+}
+
+.panel {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 18px;
+}
+
+.section-title {
+    font-size: 16px;
+    font-weight: 700;
+    margin: 0 0 12px;
+}
+
+.form-group {
+    margin-bottom: 12px;
+}
+
+label {
+    display: block;
+    font-size: 12px;
+    font-weight: 700;
+    color: #5a6d7f;
+    margin-bottom: 4px;
+}
+
+input,
+select {
+    width: 100%;
+    border: 1px solid #cdd8e5;
+    border-radius: 8px;
+    padding: 10px;
+    font-size: 14px;
+}
+
+.row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.note-box {
+    background: #fff8e8;
+    border: 1px solid #f2e2a8;
+    border-radius: 8px;
+    padding: 12px;
+    font-size: 13px;
+    color: #6f5f3b;
+    margin-bottom: 16px;
+}
+
+.order-item {
+    border: 1px solid #ecf0f7;
+    border-radius: 8px;
+    padding: 10px;
+    margin-bottom: 10px;
+    background: #f8faff;
+}
+
+.order-item strong {
+    display: block;
+    margin-bottom: 4px;
+}
+
+.order-item small {
+    color: var(--muted);
+}
+
+.order-item .price {
+    font-weight: 700;
+    color: var(--ink);
+}
+
+.summary {
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 12px;
+    background: #fff;
+}
+
+.summary-line {
+    display: flex;
+    justify-content: space-between;
+    margin: 8px 0;
+    font-size: 14px;
+}
+
+.summary-line strong {
+    font-weight: 700;
+}
+
+.summary-total {
+    border-top: 1px solid #ecf0f7;
+    padding-top: 8px;
+    margin-top: 8px;
+    font-weight: 700;
+    font-size: 15px;
+}
+
+.button {
+    width: 100%;
+    border: 0;
+    border-radius: 8px;
+    padding: 12px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 12px;
+}
+
+.btn-pay {
+    background: linear-gradient(135deg, #11a16e, var(--success));
+    color: #fff;
+}
+
+.btn-back {
+    background: var(--card);
+    border: 1px solid var(--line);
+    color: var(--ink);
+}
+
+@media (max-width: 800px) {
+    .container {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+    <div class="header">
+        <h1>Delivery Details</h1>
+        <p>Complete your order information</p>
+    </div>
+
+    <div class="container">
+        <div class="panel">
+            <h2 class="section-title">Shipping Information</h2>
+            
+            <div class="note-box">
+                ℹ️ For demo purposes, you can enter any test details. This is a practice environment.
+            </div>
+
+            <form action="/checkout-confirm" method="post" id="checkoutForm">
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" name="fullName" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Email Address</label>
+                    <input type="email" name="email" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Phone Number</label>
+                    <input type="tel" name="phone" required>
+                </div>
+
+                <div class="row">
+                    <div class="form-group">
+                        <label>Pincode</label>
+                        <input type="text" name="pincode" required>
+                    </div>
+                    <div class="form-group">
+                        <label>City</label>
+                        <input type="text" name="city" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Address</label>
+                    <input type="text" name="address" required placeholder="Street address">
+                </div>
+
+                <div class="row">
+                    <div class="form-group">
+                        <label>State</label>
+                        <input type="text" name="state" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Country</label>
+                        <input type="text" name="country" value="India" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Delivery Preference</label>
+                    <select name="deliveryType" required>
+                        <option value="standard">Standard Delivery (3-5 days) - Free</option>
+                        <option value="express">Express Delivery (1-2 days) - Rs. 99</option>
+                        <option value="overnight">Overnight Delivery - Rs. 299</option>
+                    </select>
+                </div>
+
+                <button class="button btn-pay" type="submit">Continue to Payment</button>
+                <button class="button btn-back" type="button" onclick="history.back()">Back to Cart</button>
+            </form>
+        </div>
+
+        <div class="panel">
+            <h2 class="section-title">Order Summary</h2>
+            
+            <div id="itemsList">
+            </div>
+
+            <div class="summary">
+                <div class="summary-line">
+                    <span>Subtotal</span>
+                    <span id="subtotal">Rs. 0</span>
+                </div>
+                <div class="summary-line">
+                    <span>Delivery Charges</span>
+                    <span id="deliveryCharge">Free</span>
+                </div>
+                <div class="summary-line summary-total">
+                    <span>Total Amount</span>
+                    <span id="totalAmount">Rs. 0</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+const urlParams = new URLSearchParams(window.location.search);
+const cartData = JSON.parse(decodeURIComponent(urlParams.get('cart') || '[]'));
+
+function displayOrder() {
+    const itemsList = document.getElementById('itemsList');
+    let subtotal = 0;
+
+    cartData.forEach((item, idx) => {
+        const itemTotal = item.price * item.quantity;
+        subtotal += itemTotal;
+
+        const itemEl = document.createElement('div');
+        itemEl.className = 'order-item';
+        itemEl.innerHTML = `
+            <strong>${item.name}</strong>
+            <small>${item.shop}</small>
+            <div style="margin-top: 6px;">
+                <span class="price">Rs. ${item.price}</span> × <span>${item.quantity}</span> = <strong>Rs. ${itemTotal.toFixed(2)}</strong>
+            </div>
+        `;
+        itemsList.appendChild(itemEl);
+    });
+
+    const deliveryFee = 0;
+    const total = subtotal + deliveryFee;
+
+    document.getElementById('subtotal').innerText = 'Rs. ' + subtotal.toFixed(2);
+    document.getElementById('deliveryCharge').innerText = deliveryFee === 0 ? 'Free' : 'Rs. ' + deliveryFee.toFixed(2);
+    document.getElementById('totalAmount').innerText = 'Rs. ' + total.toFixed(2);
+
+    document.getElementById('checkoutForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+
+        const formData = {
+            fullName: document.querySelector('input[name="fullName"]').value,
+            email: document.querySelector('input[name="email"]').value,
+            phone: document.querySelector('input[name="phone"]').value,
+            pincode: document.querySelector('input[name="pincode"]').value,
+            city: document.querySelector('input[name="city"]').value,
+            address: document.querySelector('input[name="address"]').value,
+            state: document.querySelector('input[name="state"]').value,
+            country: document.querySelector('input[name="country"]').value,
+            deliveryType: document.querySelector('select[name="deliveryType"]').value,
+            cart: cartData,
+            subtotal: subtotal,
+            deliveryFee: deliveryFee,
+            total: total
+        };
+
+        const paymentUrl = '/payment?details=' + encodeURIComponent(JSON.stringify(formData));
+        window.location.href = paymentUrl;
+    });
+}
+
+displayOrder();
+</script>
+</body>
+</html>

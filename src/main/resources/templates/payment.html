@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment - TrendCart</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #f5f5f5; }
+        
+        header {
+            background: #fff;
+            padding: 10px 20px;
+            border-bottom: 1px solid #ddd;
+            position: sticky;
+            top: 0;
+        }
+        
+        .container { max-width: 1000px; margin: 0 auto; padding: 20px; }
+        
+        .payment-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .payment-form, .order-summary {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        
+        .payment-form { grid-column: 1; }
+        .order-summary { grid-column: 2; }
+        
+        h2 { margin-bottom: 20px; color: #333; font-size: 20px; }
+        
+        .form-group {
+            margin-bottom: 15px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 5px;
+            color: #555;
+            font-size: 14px;
+            font-weight: 500;
+        }
+        
+        input, select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 14px;
+            font-family: inherit;
+        }
+        
+        input:focus { outline: none; border-color: #ff5722; background: #fff; }
+        
+        .amount-input-group {
+            position: relative;
+        }
+        
+        input.tamper-field {
+            background: #fff3cd;
+            border-color: #ff9800;
+            border-width: 2px;
+        }
+        
+        .tamper-hint {
+            font-size: 12px;
+            color: #ff6f00;
+            margin-top: 5px;
+            font-weight: 500;
+        }
+        
+        .card-group {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 10px;
+        }
+        
+        .card-group input { width: 100%; }
+        
+        button {
+            width: 100%;
+            padding: 12px;
+            background: #ff5722;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+        
+        button:hover { background: #e64a19; }
+        
+        .summary-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid #eee;
+            font-size: 14px;
+        }
+        
+        .summary-item:last-child { border-bottom: none; }
+        .summary-item.total { font-weight: 600; font-size: 16px; color: #333; padding-top: 10px; }
+        
+        .item-details { color: #999; font-size: 12px; }
+        
+        .hint-box {
+            background: #e3f2fd;
+            border-left: 4px solid #2196f3;
+            padding: 15px;
+            margin-bottom: 20px;
+            border-radius: 4px;
+        }
+        
+        .hint-box strong { color: #1976d2; }
+        .hint-box p { margin: 8px 0; font-size: 14px; color: #555; }
+        
+        .success-message {
+            background: #d4edda;
+            border: 1px solid #c3e6cb;
+            color: #155724;
+            padding: 15px;
+            border-radius: 4px;
+            margin-top: 20px;
+            display: none;
+        }
+        
+        .success-message.show { display: block; }
+        
+        @media (max-width: 768px) {
+            .payment-container { grid-template-columns: 1fr; }
+            .payment-form, .order-summary { grid-column: auto; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1 style="font-size: 24px; color: #333;">TrendCart Payment</h1>
+        </div>
+    </header>
+    
+    <div class="container">
+        <div class="hint-box">
+            <strong>🔒 Payment Security Demo:</strong>
+            <p>This is a <strong>learning environment</strong>. You can modify the payment amount below and use Burp Suite to intercept & alter amounts in the request.</p>
+            <p><strong>Try tampering:</strong> Change the amount field to a lower value and observe the server response.</p>
+        </div>
+        
+        <div class="payment-container">
+            <div class="payment-form">
+                <h2>Card Details</h2>
+                <form id="paymentForm">
+                    <div class="form-group">
+                        <label>Cardholder Name</label>
+                        <input type="text" id="cardholderName" name="cardholderName" value="Demo User" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Card Number</label>
+                        <input type="text" id="cardNumber" name="cardNumber" placeholder="1234 5678 9012 3456" value="4111111111111111" required>
+                    </div>
+                    
+                    <div class="card-group">
+                        <div class="form-group">
+                            <label>MM/YY</label>
+                            <input type="text" id="expiry" name="expiry" placeholder="MM/YY" value="12/25" required>
+                        </div>
+                        <div class="form-group">
+                            <label>CVV</label>
+                            <input type="text" id="cvv" name="cvv" placeholder="123" value="123" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group amount-input-group">
+                        <label>Amount to Pay (Rs.)</label>
+                        <input type="number" id="paymentAmount" name="paymentAmount" class="tamper-field" step="0.01" min="0" required>
+                        <div class="tamper-hint">⚠️ Editable - Try tampering!</div>
+                    </div>
+                    
+                    <button type="submit">Process Payment</button>
+                </form>
+                
+                <div id="responseMessage" class="success-message"></div>
+            </div>
+            
+            <div class="order-summary">
+                <h2>Order Summary</h2>
+                <div id="orderItems"></div>
+                <div style="margin-top: 20px; padding-top: 20px; border-top: 2px solid #ff5722;">
+                    <div class="summary-item">
+                        <span>Subtotal:</span>
+                        <span id="subtotal">Rs. 0.00</span>
+                    </div>
+                    <div class="summary-item">
+                        <span>Delivery Charge:</span>
+                        <span id="deliveryCharge">Free</span>
+                    </div>
+                    <div class="summary-item total">
+                        <span>Total Amount:</span>
+                        <span id="totalAmount">Rs. 0.00</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Parse URL parameters and calculate order summary
+        const urlParams = new URLSearchParams(window.location.search);
+        const detailsJson = urlParams.get('details');
+        
+        let orderDetails = {};
+        let cartItems = [];
+        let totalAmount = 0;
+        
+        if (detailsJson) {
+            try {
+                const decoded = decodeURIComponent(detailsJson);
+                orderDetails = JSON.parse(decoded);
+                cartItems = orderDetails.cart || [];
+                calculateTotal();
+            } catch (e) {
+                console.error('Error parsing cart data:', e);
+            }
+        }
+        
+        function calculateTotal() {
+            totalAmount = cartItems.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            document.getElementById('paymentAmount').value = totalAmount.toFixed(2);
+            document.getElementById('subtotal').textContent = 'Rs. ' + totalAmount.toFixed(2);
+            document.getElementById('deliveryCharge').textContent = 'Free';
+            document.getElementById('totalAmount').textContent = 'Rs. ' + totalAmount.toFixed(2);
+            renderOrderItems();
+        }
+        
+        function renderOrderItems() {
+            const itemsDiv = document.getElementById('orderItems');
+            itemsDiv.innerHTML = '';
+            
+            cartItems.forEach(item => {
+                const itemTotal = (item.price * item.quantity).toFixed(2);
+                const itemHtml = `
+                    <div class="summary-item">
+                        <div>
+                            <strong>${item.name}</strong>
+                            <div class="item-details">Qty: ${item.quantity} × Rs. ${item.price}</div>
+                        </div>
+                        <span>Rs. ${itemTotal}</span>
+                    </div>
+                `;
+                itemsDiv.innerHTML += itemHtml;
+            });
+        }
+        
+        // Handle payment form submission
+        document.getElementById('paymentForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const paymentAmount = parseFloat(document.getElementById('paymentAmount').value);
+            const expectedAmount = totalAmount;
+            
+            const payload = {
+                cardholderName: document.getElementById('cardholderName').value,
+                cardNumber: document.getElementById('cardNumber').value,
+                expiry: document.getElementById('expiry').value,
+                cvv: document.getElementById('cvv').value,
+                paymentAmount: paymentAmount,
+                expectedAmount: expectedAmount
+            };
+            
+            fetch('/process-payment', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify(payload)
+            })
+            .then(response => response.json())
+            .then(data => {
+                const messageDiv = document.getElementById('responseMessage');
+                messageDiv.classList.add('show');
+                
+                if (data.tampered) {
+                    messageDiv.innerHTML = `
+                        <strong style="font-size: 18px; color: #d32f2f;">⚠️ PAYMENT ANOMALY DETECTED!</strong>
+                        <p style="margin-top: 10px;">
+                            <strong>Expected Amount:</strong> Rs. ${data.expectedAmount}<br>
+                            <strong>Paid Amount:</strong> Rs. ${data.paymentAmount}<br>
+                            <strong>Status:</strong> <span style="color: #d32f2f;">TAMPERED - Order may be processed at discounted price!</span>
+                        </p>
+                        <p style="margin-top: 10px; font-size: 13px; color: #555;">
+                            <strong>Order ID:</strong> ${data.orderId}
+                        </p>
+                    `;
+                } else {
+                    messageDiv.innerHTML = `
+                        <strong style="font-size: 18px; color: #2e7d32;">✓ PAYMENT SUCCESSFUL!</strong>
+                        <p style="margin-top: 10px;">
+                            Amount Charged: <strong>Rs. ${data.paymentAmount}</strong><br>
+                            Order ID: <strong>${data.orderId}</strong>
+                        </p>
+                    `;
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                alert('Payment processing failed: ' + error.message);
+            });
+        });
+    </script>
+</body>
+</html>

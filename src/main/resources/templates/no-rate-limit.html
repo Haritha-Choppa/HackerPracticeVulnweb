@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+<meta charset="UTF-8">
+<title>No Rate Limit Lab</title>
+<style>
+body { margin: 0; font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif; background: #f8f4ef; color: #201914; }
+.wrap { max-width: 760px; margin: 44px auto; padding: 20px; }
+.panel { background: #fff; border: 1px solid #e5d8ca; border-radius: 14px; padding: 20px; box-shadow: 0 10px 24px rgba(40,30,20,0.08); }
+input { width: 100%; box-sizing: border-box; border: 1px solid #d6c4af; border-radius: 8px; padding: 10px; margin: 8px 0; }
+button { border: 1px solid #cdb398; background: #fff8f0; border-radius: 8px; padding: 10px 14px; cursor: pointer; font-weight: 700; }
+.result { margin-top: 14px; border: 1px solid #eadfce; border-radius: 8px; background: #fffdfa; padding: 10px; }
+small { color: #5f5752; }
+</style>
+</head>
+<body>
+<div class="wrap">
+    <div class="panel">
+        <h1>No Rate Limit Vulnerability</h1>
+        <small>Unlimited login attempts are accepted without lockout, delay, or captcha.</small>
+
+        <form action="/no-rate-limit" method="post">
+            <label>Username</label>
+            <input name="username" value="admin">
+
+            <label>Password</label>
+            <input name="password" type="password" value="guessme">
+
+            <button type="submit">Attempt Login</button>
+        </form>
+
+        <div class="result">
+            <div><strong>Result:</strong> <span th:text="${result}">No attempt yet.</span></div>
+            <div><strong>Attempts for this username:</strong> <span th:text="${attempts}">0</span></div>
+            <div><strong>Status:</strong> <span th:text="${message}">-</span></div>
+        </div>
+
+        <button onclick="location.href='/'">Back Home</button>
+    </div>
+</div>
+</body>
+</html>
